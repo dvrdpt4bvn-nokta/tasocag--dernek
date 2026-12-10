@@ -13,154 +13,148 @@
 :root{--bg:#eef0ea;--card:#fff;--ink:#22302b;--mute:#5d6b64;--green:#2f5a43;--gold:#e0a526;--line:#d5dad0;--hero:#24443a}
 @media (prefers-color-scheme:dark){:root{--bg:#141b18;--card:#1d2723;--ink:#e8ece6;--mute:#9aa8a0;--green:#7fc09a;--line:#2e3b35;--hero:#0f2a22}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.2;margin:0 0 .5em}
-a{color:inherit}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{background:var(--hero);color:#f1f4ee}
-nav{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap}
-nav b{font-family:Bitter,serif;font-size:1.1rem}
-nav div a{text-decoration:none;margin-left:16px;font-size:.95rem;opacity:.85}
-nav div a:hover{opacity:1;text-decoration:underline}
-.hero{padding:48px 0 56px}
-.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;max-width:15ch}
-.hero p{max-width:46ch;opacity:.9}
-.news{margin-top:26px;background:rgba(255,255,255,.08);border-left:5px solid var(--gold);padding:14px 18px;border-radius:0 10px 10px 0;max-width:560px}
-.news small{color:var(--gold);font-weight:700}
-.btn{display:inline-block;background:var(--gold);color:#2a2000;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-section{padding:48px 0}
-h2{font-size:1.8rem}
-.lead{color:var(--mute);max-width:56ch;margin-top:-.2em}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{font-size:1.15rem}
-.card p{margin:0;color:var(--mute);font-size:.97rem}
-.big{font-size:1.8rem;display:block;margin-bottom:6px}
-.week{display:grid;gap:8px;margin-top:22px}
-.day{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-.day b{color:var(--green)}
-.poll{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
-.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px;font-size:1rem;cursor:pointer;position:relative;overflow:hidden}
-.opt:hover{border-color:var(--green)}
-.opt i{position:absolute;inset:0 auto 0 0;background:var(--green);opacity:.18;width:0;transition:width .4s}
-.opt span{position:relative}
-.opt em{position:relative;float:right;font-style:normal;color:var(--mute)}
-.band{background:var(--hero);color:#f1f4ee}
-.band .lead{color:#c3cec7}
-footer{padding:28px 0;color:var(--mute);font-size:.9rem;text-align:center}
-@media (max-width:520px){.day{grid-template-columns:1fr;gap:2px}nav div a{margin:0 12px 0 0}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.ann{display:grid;gap:12px;margin-top:22px}
-.ann .card{border-left:5px solid var(--gold)}
-.ann time{font-size:.85rem;color:var(--mute)}
-.photos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:22px}
-.ph{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#6e8f7a,#2f5a43);color:#fff;display:flex;align-items:end;padding:12px;font-size:.9rem;overflow:hidden;position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:70px}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.2;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--hero);color:#f1f4ee;padding:14px 0 18px}
+.brand{font-family:Bitter,serif;font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+header h1{font-size:clamp(1.4rem,5vw,2.2rem);margin:14px 0 10px;max-width:22ch}
+.news{background:rgba(255,255,255,.08);border-left:4px solid var(--gold);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.9rem;min-height:3.6em}
+.news small{color:var(--gold);font-weight:700;display:block}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font-size:.92rem;cursor:pointer}
+.tab[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
+@media (prefers-color-scheme:dark){.tab[aria-selected=true]{color:#0f2a22}}
+.tab:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{display:none;padding:18px 0}
+.panel.on{display:block}
+.panel h2{font-size:1.25rem;margin-bottom:4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:.92rem}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card h3{font-size:.98rem;margin-bottom:4px}
+.card p{margin:0;color:var(--mute);font-size:.84rem;line-height:1.4}
+.card .e{font-size:1.4rem;display:block}
+.ann{border-left:4px solid var(--gold);margin-bottom:10px}
+.ann time{font-size:.78rem;color:var(--mute)}
+.ann p{font-size:.9rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td{padding:9px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;color:var(--green);width:38%}
+.photos{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.ph{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#6e8f7a,#2f5a43);color:#fff;display:flex;align-items:end;padding:10px;font-size:.82rem;position:relative;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph span{position:relative;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-top:8px;font-size:.95rem;cursor:pointer;position:relative;overflow:hidden}
+.opt i{position:absolute;inset:0 auto 0 0;background:var(--green);opacity:.2;width:0;transition:width .4s}
+.opt span{position:relative}
+.opt em{position:relative;float:right;font-style:normal;color:var(--mute)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--hero);padding:10px 16px;display:flex;gap:10px;justify-content:center;z-index:6}
+.btn{background:var(--gold);color:#2a2000;font-weight:700;padding:9px 18px;border-radius:10px;text-decoration:none;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-<div class="wrap">
-<nav><b><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-7px;margin-right:8px"><circle cx="23" cy="9" r="4" fill="#e0a526"/><path d="M2 28 12 10l5 8 3-4 10 14z" fill="#9fc3ad"/><path d="M12 10l-4 7 4 2 2-3z" fill="#fff" opacity=".5"/></svg>Taşocağı Köyü Derneği</b>
-<div><a href="#duyurular">Duyurular</a><a href="#icerik">İçerikler</a><a href="#takvim">Takvim</a><a href="#pazar">Pazar Muhabbeti</a><a href="#katil">Katıl</a></div></nav>
-<div class="hero">
+<header><div class="wrap">
+<div class="brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="23" cy="9" r="4" fill="#e0a526"/><path d="M2 28 12 10l5 8 3-4 10 14z" fill="#9fc3ad"/></svg>Taşocağı Köyü Derneği</div>
 <h1>Taşocağı'ndan uzaklaşılır, içinden çıkmaz.</h1>
-<p>Köyde yaşayanlar, İstanbul'dakiler, gurbettekiler: hepimizin buluşma noktası. Haberler, mizah, eski fotoğraflar ve hasret burada.</p>
-<div class="news" aria-live="polite"><small>SON DAKİKA</small><div id="haber"></div></div>
-</div>
-</div>
-</header>
+<div class="news" aria-live="polite"><small>SON DAKİKA</small><span id="haber"></span></div>
+</div></header>
 
-<main>
-<section id="duyurular"><div class="wrap">
-<h2>Duyurular</h2>
-<p class="lead">Köyden son haberler. Aşağıdaki metinler örnektir, kendi duyurularınla değiştir.</p>
-<div class="ann">
-<div class="card"><time>Örnek tarih</time><h3>Yaz şenliği toplantısı</h3><p>Şenlik hazırlıkları için dernek toplantısı yapılacak. Tüm hemşehrilerimiz davetlidir.</p></div>
-<div class="card"><time>Örnek tarih</time><h3>Köy yolu çalışması</h3><p>Köy yolundaki çalışma hakkında bilgilendirme burada paylaşılacak.</p></div>
-<div class="card"><time>Örnek tarih</time><h3>Gurbetten Selam Var çağrısı</h3><p>Bulunduğun şehirden 15 saniyelik bir selam videosu gönder, sayfada yayınlayalım.</p></div>
-</div>
-</div></section>
+<nav class="tabs" role="tablist" aria-label="Bölümler"><div class="wrap">
+<button class="tab" role="tab" data-t="duyuru" aria-selected="true">📢 Duyurular</button>
+<button class="tab" role="tab" data-t="icerik" aria-selected="false">🌿 İçerikler</button>
+<button class="tab" role="tab" data-t="program" aria-selected="false">⭐ Programlar</button>
+<button class="tab" role="tab" data-t="takvim" aria-selected="false">🗓️ Takvim</button>
+<button class="tab" role="tab" data-t="foto" aria-selected="false">📸 Eski Taşocağı</button>
+<button class="tab" role="tab" data-t="pazar" aria-selected="false">💬 Pazar Muhabbeti</button>
+</div></nav>
 
-<section id="icerik"><div class="wrap">
-<h2>Sayfada neler var?</h2>
-<p class="lead">Altı başlık, tek bir amaç: köyü yakın tutmak.</p>
+<main class="wrap">
+<section class="panel on" id="duyuru">
+<h2>Duyurular</h2><p class="sub">Örnek metinlerdir, kendi duyurularınla değiştirilecek.</p>
+<div class="card ann"><time>Örnek tarih</time><h3>Yaz şenliği toplantısı</h3><p>Şenlik hazırlıkları için dernek toplantısı yapılacak. Tüm hemşehrilerimiz davetlidir.</p></div>
+<div class="card ann"><time>Örnek tarih</time><h3>Köy yolu çalışması</h3><p>Köy yolundaki çalışma hakkında bilgilendirme burada paylaşılacak.</p></div>
+<div class="card ann"><time>Örnek tarih</time><h3>Gurbetten Selam Var</h3><p>Bulunduğun şehirden 15 saniyelik bir selam videosu gönder, yayınlayalım.</p></div>
+</section>
+
+<section class="panel" id="icerik">
+<h2>Sayfada neler var?</h2><p class="sub">Altı başlık, tek amaç: köyü yakın tutmak.</p>
 <div class="grid">
-<div class="card"><span class="big">😂</span><h3>Köyün mizahı</h3><p>Unutulmaz karakterler, gurbetçi–köylü espriler, eski ve yeni köy. Dedikodu yok, tatlı mizah var.</p></div>
-<div class="card"><span class="big">📢</span><h3>Köyden haberler</h3><p>Yol, su, elektrik duyuruları, dernek açıklamaları ve önemli toplantılar.</p></div>
-<div class="card"><span class="big">📸</span><h3>Eski Taşocağı</h3><p>Eski fotoğraflar, geçmişten bugüne değişim ve büyüklerimizin anıları.</p></div>
-<div class="card"><span class="big">🥁</span><h3>Kültür ve gelenekler</h3><p>Horon, kemençe, yöresel yemekler, bayramlar ve köy gelenekleri.</p></div>
-<div class="card"><span class="big">🤝</span><h3>Köy halkı ve dayanışma</h3><p>Doğum, düğün, taziye duyuruları, başarı hikâyeleri ve yardımlaşma kampanyaları.</p></div>
-<div class="card"><span class="big">🌄</span><h3>Haftanın Taşocağı</h3><p>Haftanın fotoğrafı, sözü ve anısı. Sen de gönder, biz paylaşalım.</p></div>
+<div class="card"><span class="e">😂</span><h3>Köyün mizahı</h3><p>Karakterler, gurbetçi–köylü esprileri, eski ve yeni köy.</p></div>
+<div class="card"><span class="e">📢</span><h3>Köyden haberler</h3><p>Yol, su, elektrik, dernek açıklamaları, toplantılar.</p></div>
+<div class="card"><span class="e">📸</span><h3>Eski Taşocağı</h3><p>Eski fotoğraflar ve büyüklerimizin anıları.</p></div>
+<div class="card"><span class="e">🥁</span><h3>Kültür ve gelenek</h3><p>Horon, kemençe, yöresel yemekler, bayramlar.</p></div>
+<div class="card"><span class="e">🤝</span><h3>Dayanışma</h3><p>Doğum, düğün, taziye, başarı hikâyeleri, yardım kampanyaları.</p></div>
+<div class="card"><span class="e">🌄</span><h3>Haftanın Taşocağı</h3><p>Haftanın fotoğrafı, sözü ve anısı.</p></div>
 </div>
-</div></section>
+</section>
 
-<section id="eski"><div class="wrap">
-<h2>Eski Taşocağı</h2>
-<p class="lead">Eski fotoğraflarınızı bekliyoruz. Kutuların yerine gerçek fotoğraflar gelecek.</p>
-<!-- Fotoğraf eklemek için: dosyayı depoya yükle, sonra ilgili kutuya <img src="dosya-adi.jpg" alt="Açıklama"> ekle -->
+<section class="panel" id="program">
+<h2>Özel programlar</h2><p class="sub">Bizi sıradan bir dernek sayfasından ayıran bölümler.</p>
+<div class="grid">
+<div class="card"><h3>Taşocağı'nı Tanıyalım</h3><p>Her hafta bir aile ya da köy büyüğünün hikâyesi.</p></div>
+<div class="card"><h3>Kim Bu Hemşehrimiz?</h3><p>Eski fotoğraf, tahmin yarışı. İzinle yapılır.</p></div>
+<div class="card"><h3>Gurbetten Selam Var</h3><p>Farklı şehirlerden hemşehri videoları.</p></div>
+<div class="card"><h3>Taşocağı'nın Sesi</h3><p>Köylülerin önerileri ve sorunları.</p></div>
+<div class="card"><h3>Köyün Enleri</h3><p>En güzel manzara, yemek ve en eski anı.</p></div>
+<div class="card"><h3>Pazar Muhabbeti</h3><p>Her pazar eğlenceli bir soru.</p></div>
+</div>
+</section>
+
+<section class="panel" id="takvim">
+<h2>Haftalık paylaşım takvimi</h2><p class="sub">Düzenli ve kaliteli. Birlikte değiştirebiliriz.</p>
+<table>
+<tr><td>Pazartesi</td><td>Köyden haberler</td></tr>
+<tr><td>Salı</td><td>Köyün mizahı</td></tr>
+<tr><td>Çarşamba</td><td>Eski Taşocağı</td></tr>
+<tr><td>Perşembe</td><td>Kültür ve gelenekler</td></tr>
+<tr><td>Cuma</td><td>Köy halkı ve dayanışma</td></tr>
+<tr><td>Cumartesi</td><td>Haftanın Taşocağı</td></tr>
+<tr><td>Pazar</td><td>Pazar Muhabbeti</td></tr>
+</table>
+</section>
+
+<section class="panel" id="foto">
+<h2>Eski Taşocağı</h2><p class="sub">Kutuların yerine gerçek fotoğraflar gelecek.</p>
+<!-- Fotoğraf eklemek için dosyayı depoya yükle, kutuya <img src="dosya-adi.jpg" alt="Açıklama"> ekle -->
 <div class="photos">
 <div class="ph"><span>Köy meydanı, eski günler</span></div>
 <div class="ph"><span>Düğün ve horon</span></div>
 <div class="ph"><span>Eski köy yolu</span></div>
 <div class="ph"><span>Kim bu hemşehrimiz?</span></div>
 </div>
-</div></section>
+</section>
 
-<section id="programlar" class="band"><div class="wrap">
-<h2>Özel programlar</h2>
-<p class="lead">Bizi sıradan bir dernek sayfasından ayıran bölümler.</p>
-<div class="grid">
-<div class="card"><h3>Taşocağı'nı Tanıyalım</h3><p>Her hafta bir aile, kişi ya da köy büyüğünün hikâyesi.</p></div>
-<div class="card"><h3>Kim Bu Hemşehrimiz?</h3><p>Eski bir fotoğraf, bir tahmin yarışı. Paylaşım izinle yapılır.</p></div>
-<div class="card"><h3>Gurbetten Selam Var</h3><p>İstanbul, Ankara, Bursa ve diğer şehirlerden hemşehri videoları.</p></div>
-<div class="card"><h3>Taşocağı'nın Sesi</h3><p>Köylülerin önerileri ve sorunları, derneğe doğrudan ulaşır.</p></div>
-<div class="card"><h3>Köyün Enleri</h3><p>En güzel manzara, en güzel yemek, en eski anı.</p></div>
-<div class="card"><h3>Pazar Muhabbeti</h3><p>Her pazar eğlenceli bir soru. Aşağıda bu haftakini görebilirsin.</p></div>
-</div>
-</div></section>
-
-<section id="takvim"><div class="wrap">
-<h2>Haftalık paylaşım takvimi</h2>
-<p class="lead">Her gün değil, düzenli ve kaliteli. Bu bir başlangıç önerisidir, birlikte değiştiririz.</p>
-<div class="week">
-<div class="day"><b>Pazartesi</b><span>Köyden haberler</span></div>
-<div class="day"><b>Salı</b><span>Köyün mizahı</span></div>
-<div class="day"><b>Çarşamba</b><span>Eski Taşocağı</span></div>
-<div class="day"><b>Perşembe</b><span>Kültür ve gelenekler</span></div>
-<div class="day"><b>Cuma</b><span>Köy halkı ve dayanışma</span></div>
-<div class="day"><b>Cumartesi</b><span>Haftanın Taşocağı</span></div>
-<div class="day"><b>Pazar</b><span>Pazar Muhabbeti</span></div>
-</div>
-</div></section>
-
-<section id="pazar"><div class="wrap">
-<h2>Pazar Muhabbeti</h2>
-<p class="lead">Sizce Taşocağı'nın en büyük özelliği ne?</p>
-<div class="poll" id="poll"></div>
-</div></section>
-
-<section id="katil" class="band"><div class="wrap">
-<h2>Sen de katıl</h2>
-<p class="lead">Eski fotoğrafın, anın, önerin ya da gurbetten bir selamın mı var? Bize ulaştır.</p>
-<!-- Aşağıdaki bağlantıları kendi hesaplarınla değiştir -->
-<p><a class="btn" href="https://instagram.com/KULLANICI_ADI" rel="noopener" id="ig">Instagram</a>
-&nbsp;<a class="btn" href="https://wa.me/90XXXXXXXXXX" rel="noopener" id="wa">WhatsApp</a></p>
-</div></section>
+<section class="panel" id="pazar">
+<h2>Pazar Muhabbeti</h2><p class="sub">Sizce Taşocağı'nın en büyük özelliği ne?</p>
+<div id="poll"></div>
+</section>
 </main>
 
-<footer><div class="wrap">© Taşocağı Köyü Derneği · Köyümüze bağlı kalmak için buradayız.</div></footer>
+<div class="bar">
+<!-- Aşağıdaki bağlantıları kendi hesaplarınla değiştir -->
+<a class="btn" id="ig" href="https://instagram.com/KULLANICI_ADI" rel="noopener">Instagram</a>
+<a class="btn" id="wa" href="https://wa.me/90XXXXXXXXXX" rel="noopener">WhatsApp</a>
+</div>
 
 <script>
 (function(){
+var tabs=document.querySelectorAll(".tab"),panels=document.querySelectorAll(".panel");
+function open(id){
+tabs.forEach(function(t){t.setAttribute("aria-selected",t.dataset.t===id)});
+panels.forEach(function(p){p.classList.toggle("on",p.id===id)});
+}
+tabs.forEach(function(t){t.onclick=function(){open(t.dataset.t);t.scrollIntoView({inline:"center",block:"nearest"})}});
+
 var haberler=[
 "Köyden İstanbul'a giden hemşehrimiz, 3 gün sonra hasretine dayanamayıp köy grubunda hava durumunu kontrol ederken yakalandı.",
-"Gurbetteki hemşehrimiz: \"Yemek yaptım ama köydeki tadı yok.\" Sebebi araştırılıyor: Su mu, hasret mi?",
-"Bayram yaklaştı: Yollar köye, kalpler çoktan köyde.",
-"Köy kahvesinde yine çözülmeyen dünya meseleleri yoktu, çözülen çok şey vardı."
+"Gurbetteki hemşehrimiz: \"Yemek yaptım ama köydeki tadı yok.\" Sebebi araştırılıyor.",
+"Bayram yaklaştı: Yollar köye, kalpler çoktan köyde."
 ];
 var i=Math.floor(Math.random()*haberler.length),el=document.getElementById("haber");
 function show(){el.textContent=haberler[i];i=(i+1)%haberler.length}
@@ -178,8 +172,8 @@ b.innerHTML='<i style="width:'+(voted?pct:0)+'%"></i><span>'+t+'</span>'+(voted?
 b.onclick=function(){if(voted)return;voted=true;votes[k]++;draw()};
 box.appendChild(b);
 });
-if(voted){var p=document.createElement("p");p.style.cssText="color:var(--mute);margin:12px 0 0;font-size:.9rem";
-p.textContent="Oyun kaydedildi. Yorumlarda buluşalım, sonuçlar sadece bu cihazda görünür.";box.appendChild(p)}
+if(voted){var p=document.createElement("p");p.className="sub";p.style.marginTop="10px";
+p.textContent="Oyun kaydedildi. Yorumlarda buluşalım. Sonuçlar sadece bu cihazda görünür.";box.appendChild(p)}
 }
 draw();
 })();
