@@ -4,7 +4,7 @@
 
 window.VERI = {
 
-  instagram: "yusufcomert61",      // örnek: tasocagikoyu
+  instagram: "yusufcomert0",      // örnek: tasocagikoyu
   whatsapp: "905380945761",        // örnek: 905551234567 (başında + ve boşluk olmadan)
 
   duyurular: [
