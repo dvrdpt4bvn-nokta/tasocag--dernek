@@ -76,10 +76,8 @@ td:first-child{font-weight:700;color:var(--green);width:38%}
 
 <main class="wrap">
 <section class="panel on" id="duyuru">
-<h2>Duyurular</h2><p class="sub">Örnek metinlerdir, kendi duyurularınla değiştirilecek.</p>
-<div class="card ann"><time>Örnek tarih</time><h3>Yaz şenliği toplantısı</h3><p>Şenlik hazırlıkları için dernek toplantısı yapılacak. Tüm hemşehrilerimiz davetlidir.</p></div>
-<div class="card ann"><time>Örnek tarih</time><h3>Köy yolu çalışması</h3><p>Köy yolundaki çalışma hakkında bilgilendirme burada paylaşılacak.</p></div>
-<div class="card ann"><time>Örnek tarih</time><h3>Gurbetten Selam Var</h3><p>Bulunduğun şehirden 15 saniyelik bir selam videosu gönder, yayınlayalım.</p></div>
+<h2>Duyurular</h2><p class="sub">Köyden son haberler.</p>
+<div id="duyurular"></div>
 </section>
 
 <section class="panel" id="icerik">
@@ -120,14 +118,8 @@ td:first-child{font-weight:700;color:var(--green);width:38%}
 </section>
 
 <section class="panel" id="foto">
-<h2>Eski Taşocağı</h2><p class="sub">Kutuların yerine gerçek fotoğraflar gelecek.</p>
-<!-- Fotoğraf eklemek için dosyayı depoya yükle, kutuya <img src="dosya-adi.jpg" alt="Açıklama"> ekle -->
-<div class="photos">
-<div class="ph"><span>Köy meydanı, eski günler</span></div>
-<div class="ph"><span>Düğün ve horon</span></div>
-<div class="ph"><span>Eski köy yolu</span></div>
-<div class="ph"><span>Kim bu hemşehrimiz?</span></div>
-</div>
+<h2>Eski Taşocağı</h2><p class="sub">Eski fotoğraflarınızı bekliyoruz.</p>
+<div class="photos" id="fotolar"></div>
 </section>
 
 <section class="panel" id="pazar">
@@ -137,13 +129,26 @@ td:first-child{font-weight:700;color:var(--green);width:38%}
 </main>
 
 <div class="bar">
-<!-- Aşağıdaki bağlantıları kendi hesaplarınla değiştir -->
 <a class="btn" id="ig" href="https://instagram.com/KULLANICI_ADI" rel="noopener">Instagram</a>
 <a class="btn" id="wa" href="https://wa.me/90XXXXXXXXXX" rel="noopener">WhatsApp</a>
 </div>
 
+<script src="veri.js"></script>
 <script>
 (function(){
+var V=window.VERI||{duyurular:[],haberler:[],fotolar:[]};
+
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+var d=document.getElementById("duyurular");
+(V.duyurular||[]).forEach(function(x){
+var c=mk("div","card ann");c.appendChild(mk("time","",x.tarih||""));c.appendChild(mk("h3","",x.baslik||""));c.appendChild(mk("p","",x.metin||""));d.appendChild(c)});
+var f=document.getElementById("fotolar");
+(V.fotolar||[]).forEach(function(x){
+var c=mk("div","ph");
+if(x.dosya){var im=mk("img");im.src=x.dosya;im.alt=x.baslik||"";im.loading="lazy";c.appendChild(im)}
+c.appendChild(mk("span","",x.baslik||""));f.appendChild(c)});
+if(V.instagram)document.getElementById("ig").href="https://instagram.com/"+V.instagram;
+if(V.whatsapp)document.getElementById("wa").href="https://wa.me/"+V.whatsapp;
 var tabs=document.querySelectorAll(".tab"),panels=document.querySelectorAll(".panel");
 function open(id){
 tabs.forEach(function(t){t.setAttribute("aria-selected",t.dataset.t===id)});
@@ -151,11 +156,7 @@ panels.forEach(function(p){p.classList.toggle("on",p.id===id)});
 }
 tabs.forEach(function(t){t.onclick=function(){open(t.dataset.t);t.scrollIntoView({inline:"center",block:"nearest"})}});
 
-var haberler=[
-"Köyden İstanbul'a giden hemşehrimiz, 3 gün sonra hasretine dayanamayıp köy grubunda hava durumunu kontrol ederken yakalandı.",
-"Gurbetteki hemşehrimiz: \"Yemek yaptım ama köydeki tadı yok.\" Sebebi araştırılıyor.",
-"Bayram yaklaştı: Yollar köye, kalpler çoktan köyde."
-];
+var haberler=(V.haberler&&V.haberler.length)?V.haberler:["Taşocağı'ndan uzaklaşılır, içinden çıkmaz."];
 var i=Math.floor(Math.random()*haberler.length),el=document.getElementById("haber");
 function show(){el.textContent=haberler[i];i=(i+1)%haberler.length}
 show();setInterval(show,7000);
