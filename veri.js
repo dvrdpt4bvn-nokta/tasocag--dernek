@@ -4,8 +4,8 @@
 
 window.VERI = {
 
-  instagram: "KULLANICI_ADI",      // örnek: tasocagikoyu
-  whatsapp: "90XXXXXXXXXX",        // örnek: 905551234567 (başında + ve boşluk olmadan)
+  instagram: "yusufcomert61",      // örnek: tasocagikoyu
+  whatsapp: "905380945761",        // örnek: 905551234567 (başında + ve boşluk olmadan)
 
   duyurular: [
     { tarih: "15 Ocak 2027", baslik: "Yaz şenliği toplantısı", metin: "Şenlik hazırlıkları için dernek toplantısı yapılacak. Tüm hemşehrilerimiz davetlidir." },
