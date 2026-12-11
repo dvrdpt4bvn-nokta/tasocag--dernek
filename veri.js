@@ -22,7 +22,7 @@ window.VERI = {
 
   // Fotoğraf eklemek için: dosyayı GitHub'a yükle, "dosya" kısmına adını yaz (örnek: "meydan.jpg")
   fotolar: [
-    { dosya: "", baslik: "Köy meydanı, eski günler" },
+    { dosya: "", baslik: "yayladan manzara" },
     { dosya: "", baslik: "Düğün ve horon" },
     { dosya: "", baslik: "Eski köy yolu" },
     { dosya: "", baslik: "Kim bu hemşehrimiz?" }
